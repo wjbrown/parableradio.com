@@ -5,7 +5,7 @@ require ROOT . DS . 'app' . DS . 'TextToSpeech.php';
 
 $tts = new TextToSpeech($polly);
 
-$mp3_dir    = ROOT . DS . 'parables' . DS . 'mp3';
+$mp3_dir    = ROOT . DS . 'parables';
 
 $rows = $db->q("SELECT * FROM parables WHERE status = 'queued'");
 
@@ -18,7 +18,12 @@ foreach ($rows as $row) {
         file_put_contents($mp3_dir . DS . $dst_name, $tts->convert(
             $row['body']
         ));
-        $db->update('parables', ['status' => 'processed', 'polly_errors' => '', 'mp3_file' => $dst_name], ['id' => $row['id']]);
+        if (file_exists($mp3_dir . DS . $dst_name)) {
+            $db->update('parables', ['status' => 'processed', 'polly_errors' => '', 'mp3_file' => $dst_name], ['id' => $row['id']]);
+        }
+        else {
+            $db->update('parables', ['polly_errors' => 'Failed to write file', 'mp3_file' => $dst_name], ['id' => $row['id']]);
+        }
     }
     catch (Exception $e) {
         $db->update('parables', ['polly_errors' => $e->getMessage(), 'mp3_file' => $dst_name], ['id' => $row['id']]);
@@ -33,7 +38,7 @@ return;
 $import_dir = ROOT . DS . 'parables' . DS . 'import';
 $txt_dir    = ROOT . DS . 'parables' . DS . 'txt';
 $ssml_dir   = ROOT . DS . 'parables' . DS . 'ssml';
-$mp3_dir    = ROOT . DS . 'parables' . DS . 'mp3';
+$mp3_dir    = ROOT . DS . 'parables';
 
 
 // scan the import directory, import each file

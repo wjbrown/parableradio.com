@@ -15,7 +15,8 @@ class TextToSpeech
         $defaults = [
             'OutputFormat' => 'mp3',
             'TextType'     => 'ssml',
-            'VoiceId'      => 'Salli',
+//            'VoiceId'      => 'Salli',
+            'VoiceId'      => 'Joey',
         ];
 
         $options = array_merge($defaults, $options);

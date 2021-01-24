@@ -6,7 +6,7 @@ html, body {
 
 #bg {
     position: absolute; 
-    z-index: -99; 
+    z-index: 0; 
     top: 0; 
     left: 0;
     background: url('/img/121748aed9fc4b40c8a4268c1c99726c.jpg') center center no-repeat;
@@ -14,13 +14,43 @@ html, body {
     /* animation: breathe 104s linear infinite; */
 }
 
+#title {
+    font-size: 4rem;
+    color:white;
+    text-align: center;
+}
+
+#text {
+    font-family: monospace;
+    width: 80%;
+    color: white;
+    font-size: 2rem;
+    margin: 100px auto;
+    background-color: rgba(50,50,50,.5);
+    overflow-y: scroll;
+    padding: 40px;
+}
+
+#text p {
+    display:block;
+    padding-bottom: 40px;
+}
+
 #mask {
     position: absolute; 
-    z-index: -98; 
+    z-index: 1; 
     top: 0; 
     left: 0; 
     background: white; 
     display: none;
+}
+
+.left {
+    position:absolute;
+    left:0px;
+    top:0px;
+    height:100%;
+    width:80%;
 }
 
 .right {

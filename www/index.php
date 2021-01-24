@@ -17,6 +17,10 @@
 
         <div id="bg"></div>
         <div id="mask"></div>
+        <div class="left">
+          <h2 id="title"></h2>
+          <div id="text"></div>
+        </div>
         <div class="right">
             <a href="#" class="forward">
                 <span>></a>

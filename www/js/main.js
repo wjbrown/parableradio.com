@@ -5,9 +5,20 @@ $(function() {
         height: $(window).height(),
         width: $(window).width()
     });
+
+    $('#text').css({
+        maxHeight: $(window).height() - 424
+    });
     
     $(window).change(function() {
         $(".forward span").css("marginTop", Math.round(window.innerHeight/2)-48);
+        $('#bg').css({
+          height: $(window).height(),
+          width: $(window).width()
+        });
+	$('#text').css({
+	    maxHeight: $(window).height() - 424
+	});
     }).trigger('change');
 
     $(".right")
@@ -29,7 +40,12 @@ $(function() {
 
     var howler = null;
 
+    var bgTimeout = null;
+    var audioTimeout = null;
+    
     function playParable() {
+	if (bgTimeout) clearTimeout(bgTimeout);
+	if (audioTimeout) clearTimeout(audioTimeout);
         if (howler) howler.unload();
 
         $.getJSON('api.php?last=' + currentParable.parable.id, function(response) {
@@ -37,21 +53,28 @@ $(function() {
 
                 currentParable = response;
 
+		parableXml = $.parseXML(response.parable.body);
+		
                 // preload the next image
                 $('<img/>')[0].src = '/img/' + response.background.image;
                 
                 // after a few seconds, replace the background
-                setTimeout(function(){
+                bgTimeout = setTimeout(function(){
                     // replace the background
                     $('#mask').css({height: $(window).height(), width: $(window).width()})
                     .fadeIn('slow', function(){
                         $('#bg').css('background-image', 'url(/img/' + response.background.image + ')');
+			$('#title').html(response.parable.name);
+			$('#text').html('');
+			$(parableXml).find('p').each(function(index, element) {
+			    $('#text').append(element);
+			});
                         $('#mask').fadeOut('slow');
                     });
                 }, 500);
 
                 // start the next audio clip
-                setTimeout(function() {
+                audioTimeout = setTimeout(function() {
                     howler = new Howl({
                         src:      ['/mp3/' + response.parable.mp3_file],
                         autoplay: true,
