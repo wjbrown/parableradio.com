@@ -21,14 +21,17 @@ $(function() {
 	});
     }).trigger('change');
 
-    $(".right")
-        .on('mouseenter', function() {
-            $(this).find('.forward').fadeIn();
-        })
-        .on('mouseleave', function() {
-            $(this).find('.forward').fadeOut();
-        })
-        .on('click', playParable);
+    $("#pause").on('click', function() {
+	if (!$('#controls').hasClass('disabled')) pauseParable();
+    });
+
+    $("#play").on('click', function() {
+	if (!$('#controls').hasClass('disabled')) unpauseParable();
+    });
+
+    $("#next").on('click', function() {
+	playParable();
+    });
 
     // parable playback
 
@@ -42,6 +45,18 @@ $(function() {
 
     var bgTimeout = null;
     var audioTimeout = null;
+
+    function pauseParable() {
+	$("#pause").hide();
+	$("#play").show();
+	howler.pause();
+    }
+
+    function unpauseParable() {
+	$("#pause").show();
+	$("#play").hide();
+	howler.play();
+    }
     
     function playParable() {
 	if (bgTimeout) clearTimeout(bgTimeout);
@@ -53,7 +68,7 @@ $(function() {
 
                 currentParable = response;
 
-		parableXml = $.parseXML(response.parable.body);
+		text = response.parable.body.replace("\n",'<br><br>');
 		
                 // preload the next image
                 $('<img/>')[0].src = '/img/' + response.background.image;
@@ -65,10 +80,7 @@ $(function() {
                     .fadeIn('slow', function(){
                         $('#bg').css('background-image', 'url(/img/' + response.background.image + ')');
 			$('#title').html(response.parable.name);
-			$('#text').html('');
-			$(parableXml).find('p').each(function(index, element) {
-			    $('#text').append(element);
-			});
+			$('#text').html(text);
                         $('#mask').fadeOut('slow');
                     });
                 }, 500);
@@ -82,8 +94,10 @@ $(function() {
                         volume:   0.5,
                         onend: function() {
                             playParable();
+			    $("#controls").addClass("disabled");
                         }
                     });
+		    $("#controls").removeClass("disabled");
                 }, 3000);
             }
             else {
