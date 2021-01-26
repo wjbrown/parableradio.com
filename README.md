@@ -14,3 +14,9 @@ To Do:
 * add a suggestion form
 
 If you have any parables that you think would be good additions, email the info to me@parableradio.com
+
+
+
+PUBLIC DOMAIN!!!
+https://archive.org/details/ParablesOfRamaBySwamiRamaTirtha/page/n31/mode/2up
+

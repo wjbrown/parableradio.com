@@ -7,7 +7,7 @@ $tts = new TextToSpeech($polly);
 
 $mp3_dir    = ROOT . DS . 'parables';
 
-$rows = $db->q("SELECT * FROM parables WHERE status = 'queued'");
+$rows = $db->q("SELECT * FROM parables WHERE status = 'processed'");
 
 foreach ($rows as $row) {
     // sluggify the name
@@ -70,8 +70,5 @@ foreach ($rows as $row) {
     $ssml_file = $ssml_dir . DS . $row['ssml_file'];
     $mp3_file = $mp3_dir . DS . preg_replace('/\\.[^.\\s]{3,4}$/', '', $row['ssml_file']) . '.mp3';
     $tts->ssmlToMp3($ssml_file, $mp3_file);
-
     $db->update('parables', ['mp3_file' => basename($mp3_file)], ['ssml_file' => basename($ssml_file)]);
 }
-
-

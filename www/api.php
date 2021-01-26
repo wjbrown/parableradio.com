@@ -2,16 +2,34 @@
 
 require '../config/bootstrap.php';
 
-$last = isset($_GET['last']) ? $_GET['last'] : false;
-
-$parable = null;
-
-if ($last) {
-    $parable = $db->row('SELECT * FROM `parables` WHERE `id` > ?', $last);
+if (isset($_GET['all'])) {
+    $parables = $db->q('SELECT id, name FROM `parables` WHERE `id` > 4 AND `status` = "processed"');
+    $response = [
+        'status'     => 'success',
+        'parables'    => $parables
+    ];
+    header("Content-type: application/json");
+    echo json_encode($response);
+    exit;
 }
 
-if (!$parable) {
-    $parable = $db->row('SELECT * FROM `parables` WHERE `name` = "Parable Radio"');
+else if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    $parable = $db->row('SELECT * FROM `parables` WHERE `id` = ?', $id);
+}
+
+else {
+    $last = isset($_GET['last']) ? $_GET['last'] : false;
+    
+    $parable = null;
+    
+    if ($last) {
+        $parable = $db->row('SELECT * FROM `parables` WHERE `id` > ?', $last);
+    }
+    
+    if (!$parable) {
+        $parable = $db->row('SELECT * FROM `parables` WHERE `name` = "Parable Radio"');
+    }
 }
 
 // if we have a parable to share
