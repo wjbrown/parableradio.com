@@ -15,12 +15,11 @@ html, body {
 }
 
 #title {
-    font-size: 4rem;
+    font-size: 4.5rem;
     color:white;
-    text-align: center;
     width: 80%;
     margin: 4rem auto 0;
-    padding: 40px 40px 0;
+    /* padding: 40px 40px 0; */
 }
 
 #controls {
@@ -52,8 +51,8 @@ html, body {
     font-family: monospace;
     width: 80%;
     color: white;
-    font-size: 2rem;
-    margin: 4rem auto;
+    font-size: 2.4rem;
+    margin: 3rem auto;
     background-color: rgba(50,50,50,.5);
     background: linear-gradient(180deg, rgba(50,50,50,.5) 0%, rgba(50,50,50,0.25) 100%);
     overflow-y: scroll;

@@ -7,7 +7,7 @@ $tts = new TextToSpeech($polly);
 
 $mp3_dir    = ROOT . DS . 'parables';
 
-$rows = $db->q("SELECT * FROM parables WHERE status = 'processed'");
+$rows = $db->q("SELECT * FROM parables WHERE status = 'queued'");
 
 foreach ($rows as $row) {
     // sluggify the name
@@ -26,7 +26,7 @@ foreach ($rows as $row) {
         }
     }
     catch (Exception $e) {
-        $db->update('parables', ['polly_errors' => $e->getMessage(), 'mp3_file' => $dst_name], ['id' => $row['id']]);
+        $db->update('parables', ['status' => 'error', 'polly_errors' => $e->getMessage(), 'mp3_file' => $dst_name], ['id' => $row['id']]);
     }
 }
 
